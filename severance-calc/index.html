@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퇴직금 계산기 | semo.writer</title>
+<meta name="description" content="입사일·퇴사일·최근 3개월 급여만 입력하면 법정 퇴직금을 바로 계산해줘요.">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body {
+  font-family: 'Apple SD Gothic Neo', 'Pretendard', -apple-system, sans-serif;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(0,0,0,0.07) 1.5px, transparent 0) 0 0/26px 26px,
+    #fbfaf7;
+  color:#141414;
+  min-height:100vh;
+}
+.wrap { max-width:600px; margin:0 auto; padding:48px 24px 80px; }
+.tagbar { display:flex; align-items:center; gap:12px; margin-bottom:28px; }
+.tagbar .bar { width:8px; height:28px; background:#1F3864; border-radius:3px; }
+.tagbar .label { font-size:20px; font-weight:800; letter-spacing:0.5px; color:#1F3864; }
+h1 { font-size:34px; line-height:1.35; font-weight:800; letter-spacing:-0.5px; margin-bottom:12px; }
+.hl { background-image: linear-gradient(115deg, transparent 0%, transparent 6%, #D4AF37 6%, #D4AF37 94%, transparent 94%);
+  background-repeat:no-repeat; background-position: 0 62%; background-size:100% 46%; padding: 0 2px; }
+.sub { font-size:17px; color:#555; font-weight:500; margin-bottom:32px; line-height:1.6; }
+.card { background:#fff; border:2px solid #141414; border-radius:20px; padding:32px 28px; box-shadow: 8px 8px 0px rgba(20,20,20,0.9); margin-bottom:24px; }
+.field { margin-bottom:24px; }
+.field:last-child { margin-bottom:0; }
+.field label { display:block; font-size:15px; font-weight:800; margin-bottom:10px; }
+.field .hint { font-size:13px; color:#888; font-weight:500; margin-top:6px; }
+input[type=date], input[type=number] {
+  width:100%; border:2px solid #141414; border-radius:12px; padding:16px;
+  font-size:17px; font-weight:700; font-family:inherit; outline:none;
+}
+.income-input { display:flex; align-items:center; border:2px solid #141414; border-radius:12px; overflow:hidden; }
+.income-input input { flex:1; border:none; padding:16px; font-size:18px; font-weight:700; font-family:inherit; outline:none; width:100%; }
+.income-input .unit { padding:16px; background:#f0efe9; font-weight:800; font-size:16px; border-left:2px solid #141414; }
+.calcbtn {
+  width:100%; margin-top:8px; padding:18px; border:none; border-radius:14px;
+  background:#141414; color:#fff; font-size:17px; font-weight:800; cursor:pointer;
+  font-family:inherit;
+}
+.calcbtn:active { transform:translateY(1px); }
+.result { display:none; }
+.result.show { display:block; }
+.result-card { background:#1F3864; border-radius:20px; padding:32px 28px; color:#fff; margin-bottom:24px; }
+.result-label { font-size:14px; font-weight:700; opacity:0.75; margin-bottom:8px; }
+.result-amount { font-size:40px; font-weight:800; letter-spacing:-1px; margin-bottom:10px; }
+.result-detail { font-size:14px; opacity:0.85; line-height:1.8; }
+.result-detail b { color:#FFD666; }
+.result-note { font-size:14px; margin-top:10px; opacity:0.9; line-height:1.6; }
+.result-note.warn { color:#FFD666; font-weight:700; }
+.disclaimer { font-size:13px; color:#888; line-height:1.7; padding:18px 20px; background:#f0efe9; border-radius:14px; margin-bottom:32px; }
+.disclaimer a { color:#1F3864; font-weight:700; }
+.cta { text-align:center; padding:28px 0 0; border-top:2px dashed #ddd; }
+.cta p { font-size:14px; color:#666; margin-bottom:14px; font-weight:600; }
+.cta a { display:inline-flex; align-items:center; gap:10px; background:#141414; color:#fff; font-size:15px; font-weight:800; border-radius:14px; padding:16px 28px; text-decoration:none; }
+.brandmark { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:40px; opacity:0.5; }
+.tri { width:0; height:0; border-left:11px solid transparent; border-right:11px solid transparent; border-bottom:19px solid #1F3864; }
+.brandmark span { font-size:15px; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tagbar"><div class="bar"></div><div class="label">퇴직금 계산기</div></div>
+  <h1>내 퇴직금,<br><span class="hl">얼마</span>일까요</h1>
+  <p class="sub">입사일·퇴사일이랑 최근 3개월 급여만 입력하면 근로기준법 기준으로 계산해드려요.</p>
+
+  <div class="card">
+    <div class="field">
+      <label>입사일</label>
+      <input type="date" id="startDate">
+    </div>
+    <div class="field">
+      <label>퇴사일 (마지막 근무일 다음날)</label>
+      <input type="date" id="endDate">
+    </div>
+    <div class="field">
+      <label>최근 3개월간 총 지급 급여 (세전, 상여금·수당 포함)</label>
+      <div class="income-input">
+        <input type="number" id="wage3m" placeholder="예: 900" inputmode="numeric">
+        <div class="unit">만원</div>
+      </div>
+      <div class="hint">급여명세서 최근 3개월치를 더하면 돼요. 4대보험 공제 전 금액 기준이에요.</div>
+    </div>
+    <button class="calcbtn" onclick="calc()">퇴직금 계산하기</button>
+  </div>
+
+  <div class="result" id="result">
+    <div class="result-card">
+      <div class="result-label">예상 법정 퇴직금</div>
+      <div class="result-amount" id="amount">0만원</div>
+      <div class="result-detail" id="detail"></div>
+      <div class="result-note" id="note"></div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    ⚠️ 이 계산기는 근로기준법 제2조 평균임금 산정 공식(최근 3개월 임금총액 ÷ 3개월 역일수 × 30일 × 재직일수/365)을 단순화한 추정치예요. 산정된 평균임금이 통상임금보다 낮으면 통상임금을 기준으로 하고, 상여금·연차수당 반영 방식에 따라 실제 금액과 차이가 날 수 있어요. 정확한 금액은 <a href="https://www.moel.go.kr" target="_blank" rel="noopener">고용노동부</a> 퇴직금 계산기로 다시 확인하세요.
+  </div>
+
+  <div class="cta">
+    <p>퇴사 준비, 인수인계 문서부터 막막하다면</p>
+    <a href="https://kmong.com/@뭐든열심히만듭니다" target="_blank" rel="noopener">크몽에서 관련 템플릿 보기 →</a>
+  </div>
+
+  <div class="brandmark"><div class="tri"></div><span>@semo.writer</span></div>
+</div>
+
+<script>
+function calc() {
+  const startEl = document.getElementById('startDate');
+  const endEl = document.getElementById('endDate');
+  const wage3m = parseFloat(document.getElementById('wage3m').value);
+  const resultEl = document.getElementById('result');
+  const amountEl = document.getElementById('amount');
+  const detailEl = document.getElementById('detail');
+  const noteEl = document.getElementById('note');
+
+  const start = new Date(startEl.value);
+  const end = new Date(endEl.value);
+
+  resultEl.classList.add('show');
+
+  if (!startEl.value || !endEl.value || !wage3m || wage3m <= 0 || end <= start) {
+    amountEl.textContent = '-';
+    detailEl.textContent = '';
+    noteEl.textContent = '입사일, 퇴사일, 최근 3개월 급여를 정확히 입력해주세요.';
+    noteEl.className = 'result-note warn';
+    return;
+  }
+
+  const MS_DAY = 1000 * 60 * 60 * 24;
+  const workDays = Math.round((end - start) / MS_DAY);
+
+  if (workDays < 365) {
+    amountEl.textContent = '0만원';
+    detailEl.textContent = `재직일수 ${workDays.toLocaleString()}일`;
+    noteEl.textContent = '계속근로기간이 1년 미만이면 법정 퇴직금 지급 대상이 아니에요.';
+    noteEl.className = 'result-note warn';
+    return;
+  }
+
+  const threeMonthsAgo = new Date(end);
+  threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
+  const periodDays = Math.round((end - threeMonthsAgo) / MS_DAY);
+
+  const dailyAvgWage = (wage3m * 10000) / periodDays;
+  const severance = dailyAvgWage * 30 * (workDays / 365);
+  const severanceMan = Math.round(severance / 10000 * 10) / 10;
+
+  amountEl.textContent = severanceMan.toLocaleString() + '만원';
+  detailEl.innerHTML = `재직일수 <b>${workDays.toLocaleString()}일</b> (약 ${(workDays/365).toFixed(1)}년)<br>1일 평균임금 <b>${Math.round(dailyAvgWage).toLocaleString()}원</b> (최근 ${periodDays}일 기준)`;
+  noteEl.textContent = '상여금·연차수당을 3개월 급여에 포함하지 않았다면 실제 금액은 이보다 늘어날 수 있어요.';
+  noteEl.className = 'result-note';
+}
+</script>
+</body>
+</html>

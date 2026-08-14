@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2026 근로장려금 계산기 | semo.writer</title>
-<meta name="description" content="2026년 근로장려금 예상 지급액을 가구 유형별로 바로 계산해보세요.">
+<title>무료 계산기 모음 | semo.writer</title>
+<meta name="description" content="근로장려금, 퇴직금 등 실무에 필요한 계산을 무료로 바로 해보세요.">
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 html, body {
@@ -23,44 +23,11 @@ h1 { font-size:34px; line-height:1.35; font-weight:800; letter-spacing:-0.5px; m
 .hl { background-image: linear-gradient(115deg, transparent 0%, transparent 6%, #D4AF37 6%, #D4AF37 94%, transparent 94%);
   background-repeat:no-repeat; background-position: 0 62%; background-size:100% 46%; padding: 0 2px; }
 .sub { font-size:17px; color:#555; font-weight:500; margin-bottom:32px; line-height:1.6; }
-.card { background:#fff; border:2px solid #141414; border-radius:20px; padding:32px 28px; box-shadow: 8px 8px 0px rgba(20,20,20,0.9); margin-bottom:24px; }
-.field { margin-bottom:24px; }
-.field:last-child { margin-bottom:0; }
-.field label { display:block; font-size:15px; font-weight:800; margin-bottom:10px; }
-.typebtns { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
-.typebtns button {
-  padding:14px 8px; border:2px solid #141414; border-radius:12px; background:#fff;
-  font-size:15px; font-weight:700; cursor:pointer; transition:all .15s;
-  font-family:inherit;
-}
-.typebtns button.active { background:#1F3864; color:#fff; }
-.income-input { display:flex; align-items:center; border:2px solid #141414; border-radius:12px; overflow:hidden; }
-.income-input input {
-  flex:1; border:none; padding:16px; font-size:18px; font-weight:700; font-family:inherit;
-  outline:none; width:100%; -moz-appearance:textfield;
-}
-.income-input input::-webkit-outer-spin-button, .income-input input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
-.income-input .unit { padding:16px; background:#f0efe9; font-weight:800; font-size:16px; border-left:2px solid #141414; }
-.checkline { display:flex; align-items:center; gap:10px; font-size:14px; color:#444; font-weight:600; cursor:pointer; }
-.checkline input { width:18px; height:18px; accent-color:#1F3864; cursor:pointer; }
-.calcbtn {
-  width:100%; margin-top:8px; padding:18px; border:none; border-radius:14px;
-  background:#141414; color:#fff; font-size:17px; font-weight:800; cursor:pointer;
-  font-family:inherit;
-}
-.calcbtn:active { transform:translateY(1px); }
-.result { display:none; }
-.result.show { display:block; }
-.result-card { background:#1F3864; border-radius:20px; padding:32px 28px; color:#fff; margin-bottom:24px; }
-.result-label { font-size:14px; font-weight:700; opacity:0.75; margin-bottom:8px; }
-.result-amount { font-size:44px; font-weight:800; letter-spacing:-1px; margin-bottom:6px; }
-.result-note { font-size:14px; opacity:0.85; line-height:1.6; }
-.result-note.warn { color:#FFD666; }
-.disclaimer { font-size:13px; color:#888; line-height:1.7; padding:18px 20px; background:#f0efe9; border-radius:14px; margin-bottom:32px; }
-.disclaimer a { color:#1F3864; font-weight:700; }
-.cta { text-align:center; padding:28px 0 0; border-top:2px dashed #ddd; }
-.cta p { font-size:14px; color:#666; margin-bottom:14px; font-weight:600; }
-.cta a { display:inline-flex; align-items:center; gap:10px; background:#141414; color:#fff; font-size:15px; font-weight:800; border-radius:14px; padding:16px 28px; text-decoration:none; }
+.toolcard { display:block; background:#fff; border:2px solid #141414; border-radius:20px; padding:26px 28px;
+  box-shadow: 8px 8px 0px rgba(20,20,20,0.9); margin-bottom:24px; text-decoration:none; color:inherit; }
+.toolcard .tag { font-size:13px; font-weight:800; color:#1F3864; margin-bottom:8px; }
+.toolcard h2 { font-size:22px; font-weight:800; margin-bottom:8px; }
+.toolcard p { font-size:15px; color:#555; font-weight:500; line-height:1.5; }
 .brandmark { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:40px; opacity:0.5; }
 .tri { width:0; height:0; border-left:11px solid transparent; border-right:11px solid transparent; border-bottom:19px solid #1F3864; }
 .brandmark span { font-size:15px; font-weight:700; }
@@ -68,114 +35,23 @@ h1 { font-size:34px; line-height:1.35; font-weight:800; letter-spacing:-0.5px; m
 </head>
 <body>
 <div class="wrap">
-  <div class="tagbar"><div class="bar"></div><div class="label">2026 근로장려금</div></div>
-  <h1>내 <span class="hl">예상 지급액</span><br>바로 계산해보기</h1>
-  <p class="sub">가구 유형이랑 연 소득만 입력하면 돼요. 정기신청은 끝났지만, 12월 1일까지 기한후신청(95% 지급)은 아직 가능해요.</p>
+  <div class="tagbar"><div class="bar"></div><div class="label">semo.writer 무료 도구</div></div>
+  <h1>복잡한 계산,<br><span class="hl">여기서</span> 바로</h1>
+  <p class="sub">회원가입 없이, 광고 없이 바로 계산해볼 수 있어요.</p>
 
-  <div class="card">
-    <div class="field">
-      <label>가구 유형</label>
-      <div class="typebtns" id="typebtns">
-        <button data-type="single" class="active">단독가구</button>
-        <button data-type="single-earner">홑벌이가구</button>
-        <button data-type="double-earner">맞벌이가구</button>
-      </div>
-    </div>
-    <div class="field">
-      <label>연간 총급여액 (세전, 만원 단위)</label>
-      <div class="income-input">
-        <input type="number" id="income" placeholder="예: 1800" inputmode="numeric">
-        <div class="unit">만원</div>
-      </div>
-    </div>
-    <div class="field">
-      <label class="checkline"><input type="checkbox" id="asset"> 가구원 전체 재산 합계가 1.7억원 이상이에요</label>
-    </div>
-    <button class="calcbtn" onclick="calc()">예상 지급액 계산하기</button>
-  </div>
+  <a class="toolcard" href="/semo-tools/geunro-calc/">
+    <div class="tag">정부지원금</div>
+    <h2>근로장려금 계산기 →</h2>
+    <p>가구 유형이랑 연 소득만 입력하면 예상 지급액을 바로 확인해요.</p>
+  </a>
 
-  <div class="result" id="result">
-    <div class="result-card">
-      <div class="result-label">예상 지급액</div>
-      <div class="result-amount" id="amount">0만원</div>
-      <div class="result-note" id="note"></div>
-    </div>
-  </div>
-
-  <div class="disclaimer">
-    ⚠️ 이 계산기는 2026년 산정표 기준 대략적인 추정치예요. 실제 지급액은 재산·부양가족·근로형태 등에 따라 달라질 수 있으니, 정확한 금액은 <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스 모의계산기</a>에서 다시 확인하세요.
-  </div>
-
-  <div class="cta">
-    <p>신청서류·소득 정리, 서식부터 막막하다면</p>
-    <a href="https://kmong.com/@뭐든열심히만듭니다" target="_blank" rel="noopener">크몽에서 관련 템플릿 보기 →</a>
-  </div>
+  <a class="toolcard" href="/semo-tools/severance-calc/">
+    <div class="tag">퇴사 준비</div>
+    <h2>퇴직금 계산기 →</h2>
+    <p>입사일·퇴사일·최근 3개월 급여로 법정 퇴직금을 계산해요.</p>
+  </a>
 
   <div class="brandmark"><div class="tri"></div><span>@semo.writer</span></div>
 </div>
-
-<script>
-const RULES = {
-  single: { riseEnd: 400, flatEnd: 900, max: 165, cap: 2200 },
-  'single-earner': { riseEnd: 700, flatEnd: 1400, max: 285, cap: 3200 },
-  'double-earner': { riseEnd: 800, flatEnd: 1700, max: 330, cap: 4400 },
-};
-
-let currentType = 'single';
-
-document.getElementById('typebtns').addEventListener('click', (e) => {
-  const btn = e.target.closest('button');
-  if (!btn) return;
-  document.querySelectorAll('#typebtns button').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  currentType = btn.dataset.type;
-});
-
-function calc() {
-  const income = parseFloat(document.getElementById('income').value);
-  const resultEl = document.getElementById('result');
-  const amountEl = document.getElementById('amount');
-  const noteEl = document.getElementById('note');
-
-  if (!income || income < 0) {
-    resultEl.classList.add('show');
-    amountEl.textContent = '-';
-    noteEl.textContent = '연간 총급여액을 입력해주세요.';
-    noteEl.className = 'result-note warn';
-    return;
-  }
-
-  const r = RULES[currentType];
-  resultEl.classList.add('show');
-
-  if (income > r.cap) {
-    amountEl.textContent = '0만원';
-    noteEl.textContent = `소득 기준(${r.cap.toLocaleString()}만원 미만)을 초과해서 지급 대상이 아니에요.`;
-    noteEl.className = 'result-note warn';
-    return;
-  }
-
-  let amount;
-  if (income <= r.riseEnd) {
-    amount = income * (r.max / r.riseEnd);
-  } else if (income <= r.flatEnd) {
-    amount = r.max;
-  } else {
-    amount = r.max - (income - r.flatEnd) * (r.max / (r.cap - r.flatEnd));
-  }
-  amount = Math.max(0, amount);
-
-  const hasAsset = document.getElementById('asset').checked;
-  if (hasAsset) amount = amount * 0.5;
-
-  amount = Math.round(amount * 10) / 10;
-
-  amountEl.textContent = amount.toLocaleString() + '만원';
-  noteEl.textContent = hasAsset
-    ? '재산 1.7억원 이상이라 50% 감액된 금액이에요. 정기신청을 놓쳤다면 기한후신청 시 95%만 지급돼요.'
-    : '정기신청을 놓쳤다면 기한후신청(12월 1일까지) 시 이 금액의 95%만 지급돼요.';
-  noteEl.className = 'result-note';
-}
-</script>
 </body>
 </html>
